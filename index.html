@@ -7,7 +7,7 @@
 
     <title>Rappel Important | SULYS</title>
 
-    <meta name="description" content="Rappel concernant le règlement du salaire de Tolotra.">
+    <meta name="description" content="Rappel officiel concernant le règlement du salaire.">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,89 +16,82 @@
 
     <main class="container">
 
+        <!-- Logo SULYS -->
         <header class="header">
             <img
                 src="images/logo-sulys.png"
-                alt="Logo officiel SULYS"
+                alt="Logo SULYS"
                 class="logo"
             >
         </header>
 
-        <section class="content">
+        <!-- Contenu du rappel -->
+        <section class="reminder">
 
-            <div class="label">COMMUNICATION IMPORTANTE</div>
+            <div class="alert-icon">
+                !
+            </div>
 
-            <h1>Rappel Important</h1>
+            <h1>RAPPEL OFFICIEL</h1>
 
-            <div class="gold-line"></div>
+          
 
-            <h2>Règlement du salaire de Tolotra</h2>
-
-            <p class="message">
-                Ceci est un rappel officiel : le salaire de Tolotra
-                doit impérativement être réglé dans un délai de
-                <strong>48 heures</strong>.
+            <p class="deadline-label">
+                Délai restant avant expiration :
             </p>
 
-           
+            <!-- Compte à rebours -->
+            <div class="countdown" id="countdown">
 
-            <div class="countdown-section">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Jours</small>
+                </div>
 
-                <h3>TEMPS RESTANT</h3>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Heures</small>
+                </div>
 
-                <div class="countdown">
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
 
-                    <div class="time-box">
-                        <span id="days">00</span>
-                        <small>JOURS</small>
-                    </div>
-
-                    <div class="time-box">
-                        <span id="hours">00</span>
-                        <small>HEURES</small>
-                    </div>
-
-                    <div class="time-box">
-                        <span id="minutes">00</span>
-                        <small>MINUTES</small>
-                    </div>
-
-                    <div class="time-box">
-                        <span id="seconds">00</span>
-                        <small>SECONDES</small>
-                    </div>
-
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Secondes</small>
                 </div>
 
             </div>
 
-            <div id="final-message" class="final-message" hidden>
-                <h2>DÉLAI ÉCOULÉ</h2>
+            <!-- Message après expiration -->
+            <div id="expired-message" class="expired-message" hidden>
+
+                <h2>Délai expiré</h2>
 
                 <p>
                     Le délai accordé est arrivé à expiration.
-                    Le salaire de Tolotra reste à régulariser.
+                    Le paiement du salaire reste à régulariser.
                 </p>
 
                 <p>
                     Les démarches nécessaires seront désormais
                     entreprises pour obtenir le règlement dû.
                 </p>
-            </div>
 
-            <p class="warning">
-                À défaut de règlement dans le délai indiqué,
-                les démarches appropriées seront engagées.
-            </p>
+            </div>
 
         </section>
 
-        <footer>
-            <div class="footer-line"></div>
-
-            
-
-            <small>© 2026 SULYS. All rights reserved.</small>
+        <!-- Pied de page -->
+        <footer class="footer">
+            <p>
+                SULYS — FROM NATURE, WITH CARE.
+            </p>
+            <small>
+                © 2026 SULYS. Tous droits réservés.
+            </small>
         </footer>
 
     </main>
