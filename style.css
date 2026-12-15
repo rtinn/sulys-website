@@ -1,0 +1,104 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #183E2D;
+  color: #F8F5EC;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.logo {
+  width: 230px;
+  max-width: 75%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 45px;
+}
+
+.content {
+  max-width: 650px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: normal;
+  color: #E5C58B;
+  margin-bottom: 20px;
+}
+
+.line {
+  width: 65px;
+  height: 2px;
+  background: #D6B36C;
+  margin: 0 auto 25px;
+}
+
+.tagline {
+  font-size: 20px;
+  color: #E5C58B;
+}
+
+.description {
+  margin-top: 18px;
+  line-height: 1.8;
+  font-size: 16px;
+  color: #E4E0D5;
+}
+
+.products {
+  margin-top: 35px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #E5C58B;
+  line-height: 2;
+}
+
+.products span {
+  padding: 0 5px;
+}
+
+footer {
+  margin-top: 65px;
+  font-size: 12px;
+  color: #C8C8BE;
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 180px;
+    margin-bottom: 35px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .products {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  footer {
+    margin-top: 45px;
+  }
+}
