@@ -1,5 +1,7 @@
 
-/* GENERAL */
+/* ==============================
+   SULYS CHRISTMAS 2027
+================================ */
 
 * {
     margin: 0;
@@ -7,269 +9,498 @@
     box-sizing: border-box;
 }
 
+:root {
+    --forest: #123F30;
+    --forest-light: #205541;
+    --gold: #D8B66A;
+    --gold-light: #F0D99D;
+    --white: #ffffff;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #123F30;
-    color: #ffffff;
+    background:
+        radial-gradient(circle at 50% 35%, #205541 0%, #123F30 65%, #09291e 100%);
+    color: var(--white);
     min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
 }
+
+/* ==============================
+   MAIN CONTAINER
+================================ */
 
 .container {
     width: 100%;
     max-width: 1100px;
     min-height: 100vh;
     margin: auto;
-    padding: 40px 25px;
+    padding: 65px 25px 25px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    position: relative;
+    z-index: 2;
 }
 
-/* HEADER */
+/* ==============================
+   HEADER
+================================ */
 
 .header {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 55px;
+    animation: fadeDown 1.5s ease;
 }
 
 .logo {
-    width: 230px;
+    width: 220px;
     max-width: 75%;
     height: auto;
     object-fit: contain;
 }
 
-/* CONTENT */
+.brand-tagline {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 12px;
+}
 
-.content {
+/* ==============================
+   HERO
+================================ */
+
+.hero {
     width: 100%;
     max-width: 850px;
     text-align: center;
     margin: auto;
+    animation: fadeUp 1.5s ease;
 }
 
-.label {
-    color: #D8B66A;
-    font-size: 12px;
-    letter-spacing: 4px;
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
     font-weight: bold;
-    margin-bottom: 22px;
+    letter-spacing: 6px;
+    margin-bottom: 25px;
 }
 
-h1 {
-    color: #E8C879;
+.hero h1 {
     font-family: Georgia, serif;
-    font-size: clamp(34px, 6vw, 58px);
-    margin-bottom: 20px;
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--gold-light);
+    text-shadow: 0 5px 25px rgba(0,0,0,0.3);
+}
+
+.hero h1 span {
+    display: block;
+    font-size: 35px;
+    color: var(--white);
+    font-style: italic;
+    margin: 8px 0;
+}
+
+.hero h1 strong {
+    display: block;
+    font-size: clamp(65px, 10vw, 110px);
+    color: var(--gold);
+    letter-spacing: 10px;
+    animation: glow 3s infinite alternate;
 }
 
 .gold-line {
-    width: 80px;
-    height: 3px;
-    background: #D8B66A;
-    margin: 0 auto 30px;
-}
-
-h2 {
-    color: #F0D99D;
-    font-size: clamp(19px, 3vw, 27px);
-    margin-bottom: 25px;
-}
-
-.message {
-    max-width: 700px;
-    margin: 0 auto 20px;
-    font-size: 18px;
-    line-height: 1.8;
-    color: #F1F1EA;
-}
-
-.message strong {
-    color: #E8C879;
-}
-
-.deadline {
-    color: #E8C879;
-    font-weight: bold;
-    font-size: 15px;
-    margin: 25px 0 35px;
-}
-
-/* COUNTDOWN */
-
-.countdown-section {
+    width: 100px;
+    height: 2px;
+    background: var(--gold);
     margin: 35px auto;
 }
 
-.countdown-section h3 {
+.greeting-message {
+    max-width: 650px;
+    margin: auto;
+    color: #F1F1EA;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* ==============================
+   DECORATIONS
+================================ */
+
+.christmas-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.christmas-decoration span:nth-child(2) {
+    animation: rotateSnow 5s linear infinite;
+}
+
+.christmas-decoration span:nth-child(1),
+.christmas-decoration span:nth-child(3) {
+    animation: sparkle 2s infinite alternate;
+}
+
+.year-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 35px 0;
+}
+
+.year-decoration span:first-child,
+.year-decoration span:last-child {
+    font-size: 17px;
+    animation: sparkle 2s infinite alternate;
+}
+
+/* ==============================
+   COMING SOON
+================================ */
+
+.coming-soon {
+    max-width: 680px;
+    margin: 55px auto 30px;
+    padding: 35px 30px;
+    background: rgba(7, 35, 25, 0.55);
+    border: 1px solid rgba(216, 182, 106, 0.55);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+    animation: borderGlow 3s infinite alternate;
+}
+
+.construction-icon {
+    width: 55px;
+    height: 55px;
+    border: 2px solid #D8B66A;
+    border-radius: 50%;
     color: #D8B66A;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    animation: sparkle 2s infinite alternate;
+}
+
+.coming-soon h2 {
+    font-family: Georgia, serif;
+    color: var(--gold-light);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.coming-soon p {
+    font-size: 15px;
+    color: #E9EEE9;
+    line-height: 1.8;
+}
+
+.coming-soon-highlight {
+    color: var(--gold) !important;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.thank-you {
+    color: #D9E1D9;
+    font-size: 14px;
+    font-style: italic;
+    margin: 30px 0 45px;
+}
+
+/* ==============================
+   CHRISTMAS LIGHTS
+================================ */
+
+.lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 5;
+    padding: 0 10px;
+}
+
+.lights span {
+    position: relative;
+    width: 13px;
+    height: 19px;
+    border-radius: 50%;
+    background: #F7D77A;
+    box-shadow: 0 0 12px #F7D77A;
+    animation: lightsBlink 1.5s infinite alternate;
+}
+
+.lights span:nth-child(3n) {
+    background: #D94D45;
+    box-shadow: 0 0 12px #D94D45;
+    animation-delay: .5s;
+}
+
+.lights span:nth-child(3n + 1) {
+    background: #69C98A;
+    box-shadow: 0 0 12px #69C98A;
+    animation-delay: 1s;
+}
+
+/* ==============================
+   SNOW
+================================ */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .8;
+    animation: snowFall linear infinite;
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
+    padding-bottom: 15px;
+}
+
+.footer-line {
+    width: 75px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 25px;
+}
+
+.footer-title {
+    color: var(--gold);
+    font-size: 12px;
     letter-spacing: 4px;
-    font-size: 16px;
     margin-bottom: 25px;
 }
 
-.countdown {
+.contact-info {
     display: flex;
     justify-content: center;
-    gap: 15px;
     flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 35px;
 }
 
-.time-box {
-    background: #205541;
-    border: 1px solid rgba(216, 182, 106, 0.4);
-    border-radius: 12px;
-    width: 145px;
-    padding: 22px 10px;
+.contact-info a,
+.facebook-contact {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+    color: #F0F0E9;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
 }
 
-.time-box span {
-    color: #E8C879;
-    font-family: Georgia, serif;
-    font-size: 48px;
+.contact-info a:hover {
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.contact-icon {
+    color: var(--gold);
+    font-size: 18px;
     font-weight: bold;
-    font-variant-numeric: tabular-nums;
 }
 
-.time-box small {
-    color: #ffffff;
+.footer-bottom {
+    border-top: 1px solid rgba(216, 182, 106, .2);
+    padding-top: 22px;
+}
+
+.footer-bottom p {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.footer-bottom small {
+    color: #C6C6BC;
     font-size: 11px;
-    letter-spacing: 2px;
 }
 
-/* WARNING */
+/* ==============================
+   ANIMATIONS
+================================ */
 
-.warning {
-    margin: 40px auto 20px;
-    max-width: 720px;
-    color: #F0D99D;
-    font-size: 16px;
-    line-height: 1.8;
-    padding: 20px;
-    border-top: 1px solid rgba(216, 182, 106, 0.4);
-    border-bottom: 1px solid rgba(216, 182, 106, 0.4);
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
 }
 
-/* FINAL MESSAGE */
-
-.final-message {
-    background: #542C25;
-    border: 1px solid #D8B66A;
-    border-radius: 12px;
-    padding: 25px;
-    margin: 30px auto;
-    animation: appear 0.7s ease;
+@keyframes lightsBlink {
+    from {
+        opacity: .5;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
 }
 
-.final-message h2 {
-    color: #F0C879;
+@keyframes sparkle {
+    from {
+        opacity: .5;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
 }
 
-.final-message p {
-    color: #ffffff;
-    line-height: 1.8;
-    margin: 12px 0;
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px rgba(216,182,106,.2);
+    }
+    to {
+        text-shadow: 0 0 35px rgba(216,182,106,.7);
+    }
 }
 
-[hidden] {
-    display: none !important;
+@keyframes borderGlow {
+    from {
+        border-color: rgba(216,182,106,.3);
+    }
+    to {
+        border-color: rgba(216,182,106,.9);
+    }
 }
 
-@keyframes appear {
+@keyframes rotateSnow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeDown {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(-25px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* FOOTER */
-
-footer {
-    width: 100%;
-    text-align: center;
-    margin-top: 55px;
-    padding-bottom: 10px;
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.footer-line {
-    width: 70px;
-    height: 2px;
-    background: #D8B66A;
-    margin: 0 auto 20px;
-}
-
-footer p {
-    color: #E8C879;
-    font-size: 13px;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-}
-
-footer small {
-    color: #C6C6BC;
-    font-size: 12px;
-}
-
-/* RESPONSIVE */
+/* ==============================
+   RESPONSIVE
+================================ */
 
 @media (max-width: 600px) {
 
     .container {
-        padding: 30px 18px;
+        padding: 65px 18px 25px;
     }
 
     .header {
-        margin-bottom: 30px;
+        margin-bottom: 45px;
     }
 
     .logo {
-        width: 180px;
+        width: 175px;
     }
 
-    .label {
+    .brand-tagline {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .season-label {
         font-size: 10px;
-        letter-spacing: 2px;
+        letter-spacing: 4px;
     }
 
-    .message {
-        font-size: 16px;
+    .hero h1 {
+        font-size: 39px;
     }
 
-    .countdown {
-        gap: 10px;
+    .hero h1 strong {
+        font-size: 70px;
     }
 
-    .time-box {
-        width: calc(50% - 10px);
-        padding: 18px 8px;
+    .greeting-message {
+        font-size: 15px;
     }
 
-    .time-box span {
-        font-size: 38px;
+    .coming-soon {
+        padding: 28px 18px;
+        margin-top: 40px;
     }
 
-    .time-box small {
-        font-size: 10px;
+    .coming-soon h2 {
+        font-size: 21px;
     }
 
-    
-    .warning {
+    .coming-soon p {
         font-size: 14px;
-        padding: 15px 5px;
     }
 
-    footer p {
-        font-size: 11px;
+    .contact-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 17px;
+    }
+
+    .footer-title {
+        font-size: 10px;
         letter-spacing: 2px;
     }
+
+    .footer-bottom p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
 }

@@ -1,71 +1,44 @@
 
-/*
-  SULYS - COUNTDOWN
-  Date limite : 17 décembre 2026 à 12h00
-  Fuseau horaire : Madagascar (UTC+3)
-*/
+/* ==============================
+   SULYS CHRISTMAS ANIMATION
+================================ */
 
-// Date de fin en heure de Madagascar
-const deadline = new Date("2026-12-17T12:00:00+03:00").getTime();
+const snowContainer = document.getElementById("snow-container");
 
-// Récupération des éléments HTML
-const daysElement = document.getElementById("days");
-const hoursElement = document.getElementById("hours");
-const minutesElement = document.getElementById("minutes");
-const secondsElement = document.getElementById("seconds");
+const snowflakeSymbols = ["❄", "❅", "❆", "✧"];
 
-const countdownElement = document.querySelector(".countdown-section");
-const finalMessage = document.getElementById("final-message");
+const totalSnowflakes = 65;
 
-// Fonction de mise à jour
-function updateCountdown() {
+for (let i = 0; i < totalSnowflakes; i++) {
 
-    const now = Date.now();
+    const snowflake = document.createElement("span");
 
-    const distance = deadline - now;
+    snowflake.classList.add("snowflake");
 
-    // Si le délai est terminé
-    if (distance <= 0) {
+    snowflake.textContent =
+        snowflakeSymbols[
+            Math.floor(Math.random() * snowflakeSymbols.length)
+        ];
 
-        daysElement.textContent = "00";
-        hoursElement.textContent = "00";
-        minutesElement.textContent = "00";
-        secondsElement.textContent = "00";
+    // Position horizontale
+    snowflake.style.left = Math.random() * 100 + "%";
 
-        countdownElement.hidden = true;
-        finalMessage.hidden = false;
+    // Taille aléatoire
+    snowflake.style.fontSize =
+        (Math.random() * 14 + 8) + "px";
 
-        clearInterval(timer);
+    // Durée de chute
+    snowflake.style.animationDuration =
+        (Math.random() * 12 + 8) + "s";
 
-        return;
-    }
+    // Départ aléatoire
+    snowflake.style.animationDelay =
+        (Math.random() * 15) + "s";
 
-    // Calcul du temps restant
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    // Transparence
+    snowflake.style.opacity =
+        Math.random() * 0.6 + 0.3;
 
-    const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) /
-        (1000 * 60 * 60)
-    );
+    snowContainer.appendChild(snowflake);
 
-    const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) /
-        (1000 * 60)
-    );
-
-    const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
-    );
-
-    // Affichage avec deux chiffres
-    daysElement.textContent = String(days).padStart(2, "0");
-    hoursElement.textContent = String(hours).padStart(2, "0");
-    minutesElement.textContent = String(minutes).padStart(2, "0");
-    secondsElement.textContent = String(seconds).padStart(2, "0");
 }
-
-// Première exécution immédiate
-updateCountdown();
-
-// Actualisation chaque seconde
-const timer = setInterval(updateCountdown, 1000);
